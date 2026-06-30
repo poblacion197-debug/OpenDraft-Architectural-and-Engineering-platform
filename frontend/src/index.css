@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  :root, [data-theme="dark"] {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --primary: #fafafa;
+    --text-gradient-start: #ffffff;
+    --text-gradient-end: #6b7280;
+    --kinetic-grid-color: rgba(255, 255, 255, 0.08);
+    --kinetic-dot-color: rgba(255, 255, 255, 0.15);
+    --kinetic-glow-r: 59;
+    --kinetic-glow-g: 130;
+    --kinetic-glow-b: 246; /* blue-500 */
+    --ambient-glow-1: rgba(59, 130, 246, 0.1); /* blue-500/10 */
+    --ambient-glow-2: rgba(168, 85, 247, 0.1); /* purple-500/10 */
+    --card-gradient-start: rgba(59, 130, 246, 0.2);
+    --card-gradient-end: rgba(168, 85, 247, 0.2);
+  }
+
+  [data-theme="light"] {
+    --background: #fafafa;
+    --foreground: #09090b;
+    --card-bg: rgba(0, 0, 0, 0.03);
+    --card-border: rgba(0, 0, 0, 0.1);
+    --primary: #09090b;
+    --text-gradient-start: #111827;
+    --text-gradient-end: #6b7280;
+    --kinetic-grid-color: rgba(0, 0, 0, 0.15); /* Increased for visibility */
+    --kinetic-dot-color: rgba(0, 0, 0, 0.3); /* Increased for visibility */
+    --kinetic-glow-r: 59;
+    --kinetic-glow-g: 130;
+    --kinetic-glow-b: 246;
+    --ambient-glow-1: rgba(59, 130, 246, 0.1);
+    --ambient-glow-2: rgba(168, 85, 247, 0.1);
+    --card-gradient-start: rgba(59, 130, 246, 0.2);
+    --card-gradient-end: rgba(168, 85, 247, 0.2);
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.glass-panel {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+}
+
+.kinetic-card-wrapper {
+  perspective: 1000px;
+}
